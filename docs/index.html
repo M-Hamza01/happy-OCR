@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>happy-OCR: Local Captcha Reader for AMS</title>
+<meta name="description" content="Chrome extension that reads the verification captcha on the AMS login page locally in your browser and fills it in. Nothing leaves your device.">
+<style>
+  body{margin:0;font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif;color:#1b2430;background:#f6f8fb}
+  header{background:#0b2858;color:#fff;padding:48px 20px;text-align:center}
+  header h1{margin:0 0 8px;font-size:2rem}
+  header p{margin:0 auto;max-width:640px;opacity:.9}
+  main{max-width:760px;margin:0 auto;padding:24px 20px 60px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+  .btns a{background:#2ea44f;color:#fff;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:600}
+  .btns a.alt{background:#1f6feb}
+  h2{margin-top:36px}
+  img{max-width:100%;border:1px solid #d6dde8;border-radius:8px;margin:6px 0}
+  code{background:#e9eef6;padding:1px 5px;border-radius:4px}
+  footer{color:#5a6678;font-size:.9rem;margin-top:40px}
+  a{color:#1f6feb}
+</style>
+</head>
+<body>
+<header>
+  <h1>happy-OCR</h1>
+  <p>A Chrome extension that reads the verification captcha on the AMS login page locally in your browser and fills it in. Nothing leaves your device.</p>
+</header>
+<main>
+  <div class="btns">
+    <a href="https://github.com/asfandkhan8585-cpu/happy-OCR/releases/latest/download/happy-ocr-extension.zip">Download extension (.zip)</a>
+    <a class="alt" href="https://github.com/asfandkhan8585-cpu/happy-OCR/releases/latest/download/happy-ocr-model.onnx">Download model (.onnx)</a>
+  </div>
+
+  <h2>Who it is for</h2>
+  <p>Students and applicants who sign in to their own AMS account and find the case-sensitive, distorted 6-character captcha slow or hard to read. Developers can also use the trained model on its own.</p>
+
+  <h2>Install</h2>
+  <ol>
+    <li>Download and unzip the extension.</li>
+    <li>Open <code>chrome://extensions</code> and turn on Developer mode.</li>
+    <li>Click <b>Load unpacked</b> and choose the unzipped folder.</li>
+    <li>Sign in to AMS. The extension fills the captcha on the verification step.</li>
+  </ol>
+
+  <h2>What it reads</h2>
+  <p>6-character, case-sensitive letters and digits, drawn rotated, overlapping, with dark lines and speckle across them.</p>
+  <img src="samples/sample-1.png" alt="Example captcha: adfHRY" width="360">
+  <img src="samples/sample-2.png" alt="Example captcha: GT3aR2" width="360">
+  <img src="samples/sample-3.png" alt="Example captcha: FayDGL" width="360">
+
+  <h2>The model</h2>
+  <p>A 6.4 MB CNN + GRU model (1.6 million parameters) trained from scratch on synthetic captchas. It is not 100% accurate: about 84% on synthetic test images and 11 of 22 on real screenshots, and the extension retries on failure. Full details: <a href="https://github.com/asfandkhan8585-cpu/happy-OCR/blob/main/docs/TRAINING.md">how it was trained</a>.</p>
+
+  <h2>Privacy</h2>
+  <p>All recognition runs on your device. The extension collects no data and makes no network requests of its own. <a href="https://github.com/asfandkhan8585-cpu/happy-OCR/blob/main/PRIVACY.md">Privacy policy</a>.</p>
+
+  <h2>Links</h2>
+  <p>
+    <a href="https://github.com/asfandkhan8585-cpu/happy-OCR">Source code (MIT)</a> &middot;
+    <a href="https://github.com/asfandkhan8585-cpu/happy-OCR/issues">Support and bug reports</a>
+  </p>
+
+  <footer>Independent project, not affiliated with or endorsed by NUST. Please use it only for your own account and in line with the portal's terms.</footer>
+</main>
+</body>
+</html>
