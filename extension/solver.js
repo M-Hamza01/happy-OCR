@@ -285,21 +285,6 @@ async function runLocal(dataUrl, charset) {
   return { text: best.text, confidence: best.confidence, variant: best.variant, engine: best.engine };
 }
 
-async function runRemote(endpoint, apiKey, dataUrl, charset) {
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...(apiKey ? { Authorization: 'Bearer ' + apiKey } : {}) },
-    body: JSON.stringify({ image: dataUrl, charset, mode: 'captcha' })
-  });
-  if (!res.ok) throw new Error('OCR endpoint HTTP ' + res.status);
-  const j = await res.json();
-  return {
-    text: normalise(j.text || j.result || j.data || '', charset),
-    confidence: Number(j.confidence) || 0,
-    variant: 'remote', engine: 'remote'
-  };
-}
-
 chrome.runtime.onMessage.addListener(msg => {
   if (!msg) return;
 
@@ -317,12 +302,7 @@ chrome.runtime.onMessage.addListener(msg => {
   (async () => {
     let out;
     try {
-      if (msg.endpoint) {
-        try { out = await runRemote(msg.endpoint, msg.apiKey, msg.dataUrl, msg.charset); }
-        catch { out = await runLocal(msg.dataUrl, msg.charset); }
-      } else {
-        out = await runLocal(msg.dataUrl, msg.charset);
-      }
+      out = await runLocal(msg.dataUrl, msg.charset);
     } catch (e) {
       out = { error: e.message || 'OCR failed' };
     }

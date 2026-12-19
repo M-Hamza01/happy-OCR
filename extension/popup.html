@@ -4,7 +4,7 @@
 <body>
   <header>
     <img src="icons/48.png" alt="" width="24" height="24" />
-    <div><h1>NUST Captcha Solver</h1><p>AMS &middot; verify.php</p></div>
+    <div><h1>happy-OCR</h1><p>AMS &middot; verify.php</p></div>
   </header>
   <section>
     <label class="sw"><span>Enabled</span><input type="checkbox" id="enabled" /></label>
@@ -14,8 +14,6 @@
     <label class="sw"><span>Show panel on page</span><input type="checkbox" id="showPanel" /></label>
     <label class="fld">Retry limit<input type="number" id="maxRetries" min="0" max="10" /></label>
     <label class="fld">Min confidence %<input type="number" id="minConfidence" min="0" max="100" /></label>
-    <label class="fld">Custom OCR endpoint (optional)<input type="text" id="endpoint" placeholder="https://&hellip;" /></label>
-    <label class="fld">Endpoint key (optional)<input type="password" id="apiKey" placeholder="Bearer token" /></label>
   </section>
   <button id="solve" class="primary">Solve on this tab</button>
   <button id="selftest" class="ghost">Run self-test</button>

@@ -1,9 +1,9 @@
 const DEFAULTS = {
   enabled: true, autoSolve: true, autoSubmit: true, maxRetries: 3,
-  minConfidence: 50, prewarm: true, endpoint: '', apiKey: '', showPanel: true
+  minConfidence: 50, prewarm: true, showPanel: true
 };
 const ids = ['enabled', 'autoSolve', 'autoSubmit', 'prewarm', 'maxRetries',
-             'minConfidence', 'endpoint', 'apiKey', 'showPanel'];
+             'minConfidence', 'showPanel'];
 
 async function load() {
   const cfg = { ...DEFAULTS, ...(await chrome.storage.sync.get(null)) };

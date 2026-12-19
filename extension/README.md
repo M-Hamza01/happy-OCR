@@ -61,7 +61,7 @@ next pass runs against the fresh captcha, capped by the retry limit.
 - Alt+S solves now
 - Alt+click an image or an input pins it manually
 - Panel: Solve, Fill only, New picture, Copy
-- Popup: toggles, pre-warm, retry limit, confidence floor, optional endpoint
+- Popup: toggles, pre-warm, retry limit, confidence floor
 
 ## Demo script
 
@@ -77,8 +77,8 @@ next pass runs against the fresh captcha, capped by the retry limit.
 
 - Too many wrong reads: raise Min confidence to about 65
 - Layout changed: Alt+click to pin, or edit scoreImg / findInput
-- Better accuracy: set a Custom OCR endpoint (POST image, charset ->
-  text, confidence); local OCR stays the fallback
+- Better accuracy: retrain the model (see ../docs/TRAINING.md) and replace
+  vendor/captcha.onnx
 
 ## Known limits
 

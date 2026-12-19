@@ -17,7 +17,7 @@ function solve(dataUrl) {
     waits.set(id, res);
     chrome.runtime.sendMessage({
       type: 'ncs:ocr', id, dataUrl, charset: CHARSET,
-      minConfidence: 0, endpoint: '', apiKey: ''
+      minConfidence: 0
     });
     setTimeout(() => { if (waits.has(id)) { waits.delete(id); res({ error: 'timeout' }); } }, 70000);
   });

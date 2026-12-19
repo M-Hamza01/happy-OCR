@@ -9,7 +9,7 @@ const DEFAULTS = {
   enabled: true, autoSolve: true, autoSubmit: true, maxRetries: 3,
   minConfidence: 50, prewarm: true,
   charset: 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',
-  endpoint: '', apiKey: '', showPanel: true
+  showPanel: true
 };
 
 const pending = new Map();

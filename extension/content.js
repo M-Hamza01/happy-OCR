@@ -7,7 +7,7 @@
     enabled: true, autoSolve: true, autoSubmit: true, maxRetries: 3,
     minConfidence: 50, prewarm: true,
     charset: 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',
-    endpoint: '', apiKey: '', showPanel: true
+    showPanel: true
   };
 
   const PANEL_CSS = `
@@ -225,8 +225,7 @@
       }, 70000);
       chrome.runtime.sendMessage({
         type: 'ncs:ocr', id, dataUrl,
-        charset: cfg.charset, minConfidence: cfg.minConfidence,
-        endpoint: cfg.endpoint, apiKey: cfg.apiKey
+        charset: cfg.charset, minConfidence: cfg.minConfidence
       }, () => void chrome.runtime.lastError);
     });
   }
