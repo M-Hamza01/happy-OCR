@@ -1,0 +1,10 @@
+Bundled third-party components (all files unmodified):
+
+  rec.onnx, dict.txt   PaddleOCR PP-OCRv5 English recognizer, ONNX conversion
+                       Apache-2.0  https://github.com/PaddlePaddle/PaddleOCR
+                       from https://huggingface.co/monkt/paddleocr-onnx (languages/english)
+  onnxruntime-web 1.20.1 (ort.wasm.min.js, ort-wasm-simd-threaded.mjs/.wasm)
+                       MIT  https://github.com/microsoft/onnxruntime
+
+  captcha.onnx         Custom CRNN+CTC captcha model trained on synthetic captchas
+                       (source: train/ in the project). Tried first; PaddleOCR is the fallback.
