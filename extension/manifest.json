@@ -1,15 +1,15 @@
 {
   "manifest_version": 3,
-  "name": "NUST AMS Captcha Solver",
-  "version": "1.2.0",
+  "name": "happy-OCR: Local Captcha Reader for AMS",
+  "version": "1.0.1",
   "minimum_chrome_version": "116",
-  "description": "Captures the AMS verify.php captcha, solves it locally with bundled PaddleOCR (ONNX, WASM) and fills the field. Fully offline.",
+  "description": "Reads the verification captcha on the AMS login page locally in your browser and fills it in. Nothing leaves your device.",
   "permissions": ["storage", "activeTab", "offscreen"],
   "host_permissions": ["https://ams.nust.edu.pk/*"],
   "background": { "service_worker": "background.js" },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "NUST Captcha Solver",
+    "default_title": "happy-OCR",
     "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
   },
   "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
