@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Captcha Solver - self-test</title>
+  <style>
+    body{margin:0;padding:24px;font:14px/1.5 ui-sans-serif,system-ui,sans-serif;color:#0b1220;background:#f7f9fc}
+    .wrap{max-width:640px;margin:0 auto;background:#fff;border:1px solid #d7dde8;border-radius:12px;padding:20px}
+    h1{margin:0 0 4px;font-size:17px}
+    p.sub{margin:0 0 16px;color:#5a6b85;font-size:12.5px}
+    .case{border:1px solid #e3e8f0;border-radius:9px;padding:10px;margin-bottom:10px;display:flex;gap:12px;align-items:center}
+    canvas{border-radius:6px;border:1px solid #d7dde8;background:#fff}
+    .out{font:600 15px/1.3 ui-monospace,Menlo,monospace}
+    .ok{color:#14713d}.bad{color:#b02a2a}.wait{color:#8894a8}
+    .meta{font-size:11px;color:#8894a8}
+    button{padding:8px 14px;border-radius:8px;border:1px solid #0b2a5b;background:#0b2a5b;color:#fff;font-weight:600;cursor:pointer}
+    #sum{margin-top:14px;font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Self-test</h1>
+    <p class="sub">Renders synthetic captchas in the same style, runs the real pipeline and compares against the known answer. First run loads the model.</p>
+    <button id="go">Run 5 cases</button>
+    <div id="cases"></div>
+    <div id="sum"></div>
+  </div>
+  <script src="solver.js"></script>
+  <script src="selftest.js"></script>
+</body>
+</html>

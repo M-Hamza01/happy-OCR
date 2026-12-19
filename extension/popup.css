@@ -1,0 +1,16 @@
+*{box-sizing:border-box}
+body{width:290px;margin:0;padding:12px;font:13px/1.45 ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:#0b1220;background:#fff}
+header{display:flex;gap:9px;align-items:center;margin-bottom:11px}
+h1{margin:0;font-size:13.5px;font-weight:700}
+header p{margin:0;font-size:11px;color:#7b8798}
+section{border-top:1px solid #eef1f6;padding-top:9px;margin-bottom:10px}
+.sw{display:flex;justify-content:space-between;align-items:center;padding:5px 0;cursor:pointer}
+.fld{display:flex;flex-direction:column;gap:3px;font-size:11px;color:#5a6b85;padding:4px 0}
+input[type=number],input[type=text],input[type=password]{width:100%;padding:6px 7px;border:1px solid #d7dde8;border-radius:6px;font:12px inherit}
+input[type=checkbox]{accent-color:#0b2a5b;width:15px;height:15px}
+button{width:100%;padding:9px;border-radius:8px;border:1px solid #0b2a5b;background:#0b2a5b;color:#fff;font-weight:600;cursor:pointer;margin-bottom:6px}
+button:hover{background:#123a78}
+button.ghost{background:#fff;color:#0b2a5b}
+button.ghost:hover{background:#f2f6fc}
+.hint{font-size:10.5px;color:#8894a8;margin:2px 0 0}
+#toast{font-size:11px;color:#14713d;min-height:14px;margin-top:6px}

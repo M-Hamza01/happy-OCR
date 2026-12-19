@@ -1,0 +1,6 @@
+/* Injected by the browser, so page CSP does not apply here. */
+img.ncs-hl, canvas.ncs-hl {
+  outline: 3px solid #b08a00 !important;
+  outline-offset: 2px !important;
+  border-radius: 4px;
+}

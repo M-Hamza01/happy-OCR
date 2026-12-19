@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "NUST AMS Captcha Solver",
+  "version": "1.2.0",
+  "minimum_chrome_version": "116",
+  "description": "Captures the AMS verify.php captcha, solves it locally with bundled PaddleOCR (ONNX, WASM) and fills the field. Fully offline.",
+  "permissions": ["storage", "activeTab", "offscreen"],
+  "host_permissions": ["https://ams.nust.edu.pk/*"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "NUST Captcha Solver",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_scripts": [
+    {
+      "matches": ["https://ams.nust.edu.pk/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["solver.html", "solver.js"], "matches": ["https://ams.nust.edu.pk/*"] }
+  ],
+  "content_security_policy": {
+  "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; worker-src 'self'; connect-src 'self'; img-src 'self' data: blob:;"
+}
+}
