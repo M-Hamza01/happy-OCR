@@ -1,0 +1,11 @@
+dist/
+__pycache__/
+*.pyc
+.venv/
+.idea/
+train/*.pt
+train/*.bin
+train/log.txt
+train/real/
+train/captcha.onnx
+real/
