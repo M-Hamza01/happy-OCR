@@ -164,7 +164,8 @@ To ship a new model, copy `captcha.onnx` to `extension/vendor/captcha.onnx` and 
 
 - The captcha is read from the page by a content script, passed to an offscreen extension document, and recognized there by ONNX Runtime Web. No network request is made for OCR.
 - The only site the extension touches is `https://ams.nust.edu.pk/*`.
-- An optional "custom OCR endpoint" setting exists in the popup. It is empty by default; leave it empty to stay fully local.
+- Privacy policy: [PRIVACY.md](PRIVACY.md).
+- There is no remote-OCR option: the extension has no way to send images to a server.
 
 More design notes (the page's strict CSP, why an offscreen document is used) are in [`extension/README.md`](extension/README.md).
 

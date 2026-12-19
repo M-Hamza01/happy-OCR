@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.1
+
+- Removed the optional "custom OCR endpoint" setting: the extension can no longer send images to any server.
+- Renamed to "happy-OCR: Local Captcha Reader for AMS" and removed the NUST name from the extension title and description.
+- Added a privacy policy (PRIVACY.md).
+
 ## v1.0.0
 
 - Chrome (MV3) extension that reads the NUST AMS verification captcha locally and fills the field, with optional auto-submit and retry.
