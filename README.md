@@ -79,6 +79,21 @@ print(text)
 
 ---
 
+## The model at a glance
+
+| | |
+|---|---|
+| **File size** | **6.4 MB** (`happy-ocr-model.onnx`) |
+| Parameters | 1.6 million |
+| Type | CNN + bidirectional GRU, trained with CTC loss (a CRNN) |
+| Trained on | ~1.7 million synthetic captchas generated on the fly, from random initialization |
+| Training time | about 1.3 hours on one laptop GPU (RTX 4050) |
+| Accuracy | 84% on synthetic test captchas, 11 of 22 on real screenshots (details below) |
+
+Full write-up, including the training setup, the layout bug I found and fixed, and the training curve: **[docs/TRAINING.md](docs/TRAINING.md)**.
+
+---
+
 ## What kind of captcha does the model read?
 
 The AMS verification captcha: **6 characters, case-sensitive, letters and digits** (`a-z A-Z 0-9`), drawn as:
@@ -102,6 +117,8 @@ It is built for this one captcha style. It will not read arbitrary text, other s
 ---
 
 ## How the model was trained
+
+(Short version here; the complete record is in [docs/TRAINING.md](docs/TRAINING.md).)
 
 **No labelled dataset exists for this captcha, so the training data is generated.** `train/gen.py` draws fresh synthetic captchas that imitate the real ones: random 6-character strings, six bold fonts, rotation up to ±32°, per-letter muted dark colors, tinted backgrounds, pastel clutter, 2-4 thick dark Bezier lines drawn over the text, 250-600 speckle dots, and random down-scaling and blur to match the pixelated look. Every training step sees brand-new images, so there is no fixed dataset to memorize.
 
