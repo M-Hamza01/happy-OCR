@@ -2,7 +2,7 @@
 
 **A Chrome extension and a small trained model that read the 6-character captcha on the NUST AMS verification page, entirely inside your browser.**
 
-[![Download extension](https://img.shields.io/badge/Download-Chrome_extension_(.zip)-2ea44f?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/asfandkhan8585-cpu/happy-OCR/releases/latest/download/happy-ocr-extension.zip)
+[![Download extension](https://img.shields.io/badge/Download-Chrome_extension_(.zip)-2ea44f?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/M-Hamza01/happy-OCR/archive/refs/heads/main.zip)
 [![Download model](https://img.shields.io/badge/Download-OCR_model_(.onnx)-1f6feb?style=for-the-badge&logo=onnx&logoColor=white)](https://github.com/asfandkhan8585-cpu/happy-OCR/releases/latest/download/happy-ocr-model.onnx)
 
 Nothing is uploaded anywhere. No account, no API key, no server: the model runs locally on your CPU with WebAssembly.
@@ -20,10 +20,12 @@ This is an independent personal project. It is not affiliated with or endorsed b
 
 ## 1. Get the extension
 
-1. Click **Download Chrome extension (.zip)** above (or open the [latest release](https://github.com/asfandkhan8585-cpu/happy-OCR/releases/latest) and download `happy-ocr-extension.zip`).
+**Version 1.0.2** includes automatic LMS card navigation.
+
+1. Click **Download Chrome extension (.zip)** above to download this fork, or use **Code → Download ZIP**.
 2. **Unzip it** anywhere you like. Keep the folder; Chrome loads the extension from it.
 3. Open `chrome://extensions` in Chrome (or Edge/Brave) and switch on **Developer mode** (top right).
-4. Click **Load unpacked** and select the unzipped folder (the one that contains `manifest.json`).
+4. Click **Load unpacked** and select the unzipped repository's `extension` folder (the one that contains `manifest.json`).
 5. Sign in to AMS. On the verification step the extension takes over.
 
 That is the whole install, and it is one-time. Chrome does not let you install an unsigned extension by dropping a `.zip` straight onto it, so unzip + *Load unpacked* is the shortest route outside the Chrome Web Store. Needs Chrome 116 or newer.
@@ -38,6 +40,10 @@ That is the whole install, and it is one-time. Chrome does not let you install a
 | Pin the captcha image or input by hand | `Alt+click` it (if the page layout ever changes) |
 | Settings | Toolbar popup: auto-solve, auto-submit, retry limit, minimum confidence, pre-warm |
 | Check accuracy without logging in | Popup → **Run self-test** |
+
+Open [LMS](https://lms.nust.edu.pk/my/) directly from your bookmark or shortcut. After AMS verification, the extension automatically selects the LMS service card, including on repeated sign-ins. You can turn this off using **Open LMS automatically** in the popup.
+
+Developers can run the LMS navigation tests with node --test tests/lms-navigation.test.cjs.
 
 If a submit fails, the page reloads with a fresh captcha and the extension tries again, up to the retry limit (default 3).
 
@@ -163,7 +169,7 @@ To ship a new model, copy `captcha.onnx` to `extension/vendor/captcha.onnx` and 
 ## Privacy and how it works
 
 - The captcha is read from the page by a content script, passed to an offscreen extension document, and recognized there by ONNX Runtime Web. No network request is made for OCR.
-- The only site the extension touches is `https://ams.nust.edu.pk/*`.
+- Content scripts run on AMS and the extension observes LMS dashboard navigation to select the correct service card.
 - Privacy policy: [PRIVACY.md](PRIVACY.md).
 - There is no remote-OCR option: the extension has no way to send images to a server.
 
