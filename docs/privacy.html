@@ -15,7 +15,7 @@
 <body>
 <main>
   <h1>Privacy Policy: happy-OCR</h1>
-  <p class="meta">Last updated: 19 December 2026</p>
+  <p class="meta">Last updated: 20 December 2026</p>
 
   <p>happy-OCR is a Chrome extension that reads the verification captcha on the AMS login page (<code>https://ams.nust.edu.pk/</code>) and fills it in for you.</p>
 
@@ -23,11 +23,11 @@
   <ul>
     <li>It reads the captcha image shown on the AMS page and recognizes the text <b>entirely on your own device</b>, using a model bundled inside the extension.</li>
     <li>It does <b>not</b> collect, store, transmit, sell or share any personal data, login details, browsing history or captcha images. The extension makes no network requests of its own.</li>
-    <li>It only runs on <code>https://ams.nust.edu.pk/*</code>.</li>
+    <li>Its page scripts run on <code>https://ams.nust.edu.pk/*</code>. It also detects navigation to the LMS dashboard shortcut to open the correct service card.</li>
   </ul>
 
   <h2>What is stored</h2>
-  <p>Only your extension settings (for example auto-submit and the retry limit), saved with Chrome's <code>storage</code> API in your browser. Nothing is sent anywhere.</p>
+  <p>Your extension settings are saved with Chrome's <code>storage</code> API. A temporary tab-specific flag records that you opened the LMS dashboard shortcut or AMS verification page and is cleared when the dashboard finishes loading or the tab closes. The flag expires after 15 minutes. Nothing is sent anywhere.</p>
 
   <h2>Third parties</h2>
   <p>None. There are no analytics, ads, trackers or remote servers. All code and models are packaged in the extension, and no remote code is loaded.</p>
