@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
   "name": "happy-OCR: Local Captcha Reader for AMS",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "minimum_chrome_version": "116",
   "description": "Reads the verification captcha on the AMS login page locally in your browser and fills it in. Nothing leaves your device.",
-  "permissions": ["storage", "activeTab", "offscreen"],
+  "permissions": ["storage", "activeTab", "offscreen", "webNavigation"],
   "host_permissions": ["https://ams.nust.edu.pk/*"],
   "background": { "service_worker": "background.js" },
   "action": {
@@ -16,7 +16,7 @@
   "content_scripts": [
     {
       "matches": ["https://ams.nust.edu.pk/*"],
-      "js": ["content.js"],
+      "js": ["lms-navigation.js", "content.js"],
       "css": ["content.css"],
       "run_at": "document_idle",
       "all_frames": false

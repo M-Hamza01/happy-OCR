@@ -1,8 +1,8 @@
 const DEFAULTS = {
-  enabled: true, autoSolve: true, autoSubmit: true, maxRetries: 3,
+  enabled: true, autoSolve: true, autoSubmit: true, autoOpenLms: true, maxRetries: 3,
   minConfidence: 50, prewarm: true, showPanel: true
 };
-const ids = ['enabled', 'autoSolve', 'autoSubmit', 'prewarm', 'maxRetries',
+const ids = ['enabled', 'autoSolve', 'autoSubmit', 'autoOpenLms', 'prewarm', 'maxRetries',
              'minConfidence', 'showPanel'];
 
 async function load() {

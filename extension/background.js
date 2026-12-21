@@ -1,3 +1,5 @@
+importScripts('lms-background.js');
+
 /*
  * Owns the offscreen OCR document, routes OCR traffic, pre-warms the engine.
  * The page sends `default-src 'none'` with no frame-src, so an in-page iframe
@@ -6,7 +8,7 @@
 const OFFSCREEN_URL = 'solver.html';
 const OCR_TIMEOUT_MS = 60000;
 const DEFAULTS = {
-  enabled: true, autoSolve: true, autoSubmit: true, maxRetries: 3,
+  enabled: true, autoSolve: true, autoSubmit: true, autoOpenLms: true, maxRetries: 3,
   minConfidence: 50, prewarm: true,
   charset: 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',
   showPanel: true
